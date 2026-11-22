@@ -1,7 +1,8 @@
----
-layout: null
----
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="{{ site.accent_color | default: '#1a7a6d' }}"/>
-  <text x="32" y="44" font-family="Georgia,serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">{{ site.name | truncate: 1, "" }}{{ site.name | split: " " | last | truncate: 1, "" }}</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="15.5" fill="#1b1f22" stroke="#ffffff" stroke-width="1"/>
+  <g fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 3.5) scale(0.75)">
+    <path d="M3 21c3.5 0 5-6 9-6s5 6 9 6 4.5-3.5 8-3.5"/>
+    <path d="M3 21c3.5 0 5 3.5 9 3.5s5-3.5 9-3.5"/>
+    <path d="M5 11.5c4-3 9-3.5 13-1.5s7 1.5 9-.5" opacity=".75"/>
+  </g>
 </svg>
