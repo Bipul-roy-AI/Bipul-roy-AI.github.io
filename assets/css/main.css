@@ -254,7 +254,9 @@ article:focus, h2[tabindex="-1"]:focus { outline: none; }
 }
 #bg::after {
   z-index: 1;
-  background: var(--bg) url("../../images/bg.webp") center / cover no-repeat;
+  /* top layer: the flexible-mesh lines; below it the animated river GIF */
+  background: url("../../images/bg-mesh.webp") center / cover no-repeat,
+              url("../../images/bg.gif") center / cover no-repeat var(--bg);
   transform: scale(1.125);
   transition: transform var(--t-article) ease-in-out, filter var(--t-article) ease-in-out;
 }
@@ -665,6 +667,9 @@ html.js #main { display: none; }
   *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0s !important; }
   body.is-article-visible #header, body.is-article-visible #footer { transform: none; filter: none; }
   body.is-article-visible #bg::after { transform: scale(1.125); filter: none; }
+  /* still frame instead of the moving GIF */
+  #bg::after { background: url("../../images/bg-mesh.webp") center / cover no-repeat,
+               url("../../images/bg-still.jpg") center / cover no-repeat var(--bg); }
   #main article { transform: none; }
   .popup-card { transform: none; }
   .lightbox img { transform: none; }

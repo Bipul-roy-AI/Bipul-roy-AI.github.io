@@ -8,8 +8,7 @@ Plain HTML, CSS and JavaScript. No build step, no jQuery.
 
 ## Before you publish
 
-1. **Email address.** Replace every `your-email@example.com` in `index.html` with your real address
-   (Intro icon, Contact form `data-mailto`, Contact icon).
+1. **Email address.** Already set to `bipulroyedu@gmail.com` in `index.html` (Intro icon, Contact form `data-mailto`, Contact icon).
 2. **Contact form (optional).** Without a form service, "Send message" opens the visitor's email app with
    the message filled in. To receive messages directly, create a free form at <https://formspree.io>
    and paste its URL into `data-endpoint` on the `<form id="contact-form">` tag. The "Message sent" dialog
@@ -23,7 +22,7 @@ Plain HTML, CSS and JavaScript. No build step, no jQuery.
 | `assets/css/main.css` | Styles. Colour, spacing and timing tokens are at the top under `:root`. |
 | `assets/js/main.js` | Panel open/close/switch, hash URLs, Escape and click-outside, contact form. |
 | `assets/fonts/` | Source Sans Pro 300/600, self-hosted. |
-| `images/bg.webp` | Background: a generated flexible-mesh (MIKE 21 FM-style) model domain of a delta. `bg.jpg` is the same image for link previews. Regenerate with `python tools/make_bg_mesh.py images` (needs numpy, scipy, matplotlib, Pillow), then re-save as WebP. |
+| `images/bg.gif` + `images/bg-mesh.webp` | Background: an animated river GIF under a transparent flexible-mesh (MIKE 21 FM-style) line layer. `bg-still.jpg` is its first frame, shown to visitors who prefer reduced motion; `bg.jpg` is the link-preview image. |
 | `images/overlay.png` | Fine dot texture laid over the background and panel images. |
 | `images/experience/` | SPEKTER gallery (full size + `-thumb`), flood video and its poster. |
 | `images/research/<study>/` | Figures for each research study. |
