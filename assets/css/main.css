@@ -661,16 +661,3 @@ ul.tools .name { font-size: 0.75rem; line-height: 1.35; letter-spacing: 0.08rem;
 html:not(.js) #main article { opacity: 1; transform: none; margin-top: 2rem; }
 html:not(.js) #main article .close { display: none; }
 html.js #main { display: none; }
-
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0s !important; }
-  body.is-article-visible #header, body.is-article-visible #footer { transform: none; filter: none; }
-  body.is-article-visible #bg::after { transform: scale(1.125); filter: none; }
-  /* still frame instead of the moving GIF */
-  #bg::after { background: url("../../images/bg-mesh.webp") center / cover no-repeat,
-               url("../../images/bg-still.jpg") center / cover no-repeat var(--bg); }
-  #main article { transform: none; }
-  .popup-card { transform: none; }
-  .lightbox img { transform: none; }
-}

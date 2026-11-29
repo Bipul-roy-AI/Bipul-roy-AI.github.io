@@ -22,7 +22,7 @@ Plain HTML, CSS and JavaScript. No build step, no jQuery.
 | `assets/css/main.css` | Styles. Colour, spacing and timing tokens are at the top under `:root`. |
 | `assets/js/main.js` | Panel open/close/switch, hash URLs, Escape and click-outside, contact form. |
 | `assets/fonts/` | Source Sans Pro 300/600, self-hosted. |
-| `images/bg.gif` + `images/bg-mesh.webp` | Background: an animated river GIF under a transparent flexible-mesh (MIKE 21 FM-style) line layer. `bg-still.jpg` is its first frame, shown to visitors who prefer reduced motion; `bg.jpg` is the link-preview image. |
+| `images/bg.gif` + `images/bg-mesh.webp` | Background: an animated river GIF under a transparent flexible-mesh (MIKE 21 FM-style) line layer. `bg.jpg` is the link-preview image. |
 | `images/overlay.png` | Fine dot texture laid over the background and panel images. |
 | `images/experience/` | SPEKTER gallery (full size + `-thumb`), flood video and its poster. |
 | `images/research/<study>/` | Figures for each research study. |

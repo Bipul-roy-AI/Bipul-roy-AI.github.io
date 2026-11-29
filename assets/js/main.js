@@ -10,8 +10,7 @@
   var footer = document.getElementById('footer');
   var main = document.getElementById('main');
   var articles = Array.prototype.slice.call(main.querySelectorAll(':scope > article'));
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var delay = reduceMotion ? 10 : 325;
+  var delay = 325;
   var locked = false;
   var returnFocusTo = null;
 
