@@ -548,6 +548,7 @@ ul.studies .more { margin-bottom: 0; }
 #main article.study p.lead { font-size: 1.05rem; }
 #main article.study ul li + li { margin-top: 0.6rem; }
 .study-links a { margin-right: 1rem; }
+#study-urban-forestry .study-figure { margin: 0 0 1.1rem; }
 
 /* Key numbers: bordered 2 x 2 grid, same line language as the nav */
 .stats {
