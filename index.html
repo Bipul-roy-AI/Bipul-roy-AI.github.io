@@ -289,89 +289,235 @@
         <p class="crumb"><a href="#research">All research</a></p>
         <h2 class="major" id="study-shasthopath-title">ShasthoPath</h2>
         <p class="subtitle">Who can reach care in Bangladesh, and who loses it in a flood?</p>
-      <p class="lead">How far do people in Bangladesh live from listed health care, how unevenly is that care spread, where do under-served areas cluster, and how much access do floods take away? This study links <strong>39,442 DGHS facility-registry records</strong> to the <strong>BBS Population and Housing Census 2022</strong> on a 1 km population grid, from division to union. It measures straight-line distance and modelled travel time, inequality and spatial clustering, and then stress-tests access against <strong>satellite flood maps for 2000–2025</strong>. It is published as an English–Bangla public site with facility search, routing and emergency helplines.</p>
-      <div class="stats">
-      <div><strong>7.2 min</strong><span>Median motorised travel time to any listed hospital</span></div>
-      <div><strong>49.6 min</strong><span>Median travel time to a blood bank; 58.6% within 60 min</span></div>
-      <div><strong>0.36–0.58</strong><span>Upazila Gini of government hospitals and beds per person</span></div>
-      <div><strong>8.4 M</strong><span>People losing a hospital within 60 min in the 2020 flood scenario</span></div>
-      </div>
-      <h3>Research questions and data</h3>
-      <ul>
-      <li>How many people live within a given distance and travel time of government hospitals, any hospital, upazila health complexes, primary care and blood banks?</li>
-      <li>How unequal is facility provision per person across districts and upazilas, and where do under-served areas cluster?</li>
-      <li>Which places flood most often, and how many people lose timely access to a hospital or primary care during observed floods?</li>
-      </ul>
-      <p><strong>Population:</strong> BBS Census 2022 community tables (8 divisions, 64 districts, 600 upazilas/thanas, 8,198 unions/wards), adjusted to the post-enumeration check (national 169.8 million), placed on 2015 geoBoundaries units through an explicit crosswalk and spread over 1 km UTM cells. <strong>Facilities:</strong> DGHS Facility Registry snapshot (39,442 institutions; 28,464 pass the national-boundary location check). <strong>Travel:</strong> Malaria Atlas Project 2019 motorised and walking friction surfaces (Weiss et al., 2020) with least-cost routing. <strong>Floods:</strong> Global Flood Database for 2000–2018 (Tellman et al., 2021) and Sentinel-1 VH change detection in Google Earth Engine for 2019–2025, following UN-SPIDER practice, with JRC permanent water removed. <strong>Tools:</strong> Python, Google Earth Engine, GIS.</p>
-      <h3>1. Distance and travel time: hospitals are near most people; blood banks are not</h3>
-      <div class="table-wrapper"><table>
-      <thead><tr><th>Facilities</th><th>Travel</th><th>Median min</th><th>≤ 30 min</th><th>≤ 60 min</th><th>Mean straight-line km</th></tr></thead>
-      <tbody>
-      <tr><td>Any hospital</td><td>motorised</td><td><strong>7.2</strong></td><td>94.2%</td><td>98.9%</td><td>3.92</td></tr>
-      <tr><td>Government hospitals</td><td>motorised</td><td>12.5</td><td>89.0%</td><td>98.4%</td><td>6.51</td></tr>
-      <tr><td>Upazila health complexes</td><td>motorised</td><td>16.1</td><td>87.0%</td><td>98.4%</td><td>8.18</td></tr>
-      <tr><td>Blood banks</td><td>motorised</td><td><strong>49.6</strong></td><td>33.2%</td><td>58.6%</td><td>31.06</td></tr>
-      <tr><td>Primary care</td><td>walking</td><td>17.0</td><td>74.5%</td><td>92.9%</td><td>1.92</td></tr>
-      </tbody>
-      </table></div>
-      <p>The least-served upazilas within 60 minutes of any hospital are in the <strong>Chittagong Hill Tracts</strong> (Barkal, Belai Chhari, Baghai Chhari, Langadu and Jurai Chhari in Rangamati; Thanchi and Ruma in Bandarban) and the <strong>haor basin</strong> (Mithamain, Itna). People sit nearer to facilities than land does: the median person is 5.9 km from a government hospital, the median square kilometre 7.6 km.</p>
-      <div class="figures">
-      <figure class="fig">
-      <a class="zoom" data-caption="Travel time by upazila. Average motorised travel time to the nearest listed hospital; the Chittagong Hill Tracts and haor basin are among the slowest." data-gallery="study-shasthopath" href="images/research/shasthopath/access-travel-map.webp"><img alt="Average motorised travel time to the nearest hospital by upazila" height="750" loading="lazy" src="images/research/shasthopath/access-travel-map.webp" width="1200"/></a>
-      <figcaption><strong>Travel time by upazila.</strong> Average motorised travel time to the nearest listed hospital; the Chittagong Hill Tracts and haor basin are among the slowest.</figcaption>
-      </figure>
-      <figure class="fig">
-      <a class="zoom" data-caption="Population within each travel time. Cumulative share of people by minutes to the nearest hospital, blood bank and primary care." data-gallery="study-shasthopath" href="images/research/shasthopath/access-travel-time.webp"><img alt="Share of people within each travel time of the nearest hospital, blood bank and primary care" height="931" loading="lazy" src="images/research/shasthopath/access-travel-time.webp" width="1200"/></a>
-      <figcaption><strong>Population within each travel time.</strong> Cumulative share of people by minutes to the nearest hospital, blood bank and primary care.</figcaption>
-      </figure>
-      </div>
-      <h3>2. Provision is unequal, and district averages hide most of it</h3>
-      <ul>
-      <li><strong>Inequality.</strong> The population-weighted Gini across upazilas is <strong>0.36</strong> for government hospitals per person, <strong>0.40</strong> for all hospitals, <strong>0.26</strong> for primary care and <strong>0.58</strong> for government beds. District Gini values are lower (0.18–0.30), so district summaries mask local gaps.</li>
-      <li><strong>Clustering.</strong> Global Moran's I is <strong>0.54</strong> for people within 5 km of a government hospital and <strong>0.69</strong> for primary care per person. Low–low LISA clusters for hospital access appear in the Chittagong Hill Tracts, the Sylhet–Netrokona haor belt and the north-west.</li>
-      <li><strong>Primary care norm.</strong> Nationally there are about <strong>9,004 union residents per listed community clinic</strong>, against a planning norm of about one per 6,000; 207 of 483 upazilas with unions exceed 9,000 per clinic.</li>
-      </ul>
-      <h3>3. Floods: a third of people live where it has flooded</h3>
-      <p>Across 26 yearly satellite flood maps (2000–2025), <strong>34.7%</strong> of people live in a 1 km cell flooded at least once, <strong>12.8%</strong> in five or more years and <strong>6.7%</strong> in ten or more. For eight named floods, normal monsoon water (pixels flooded in at least 4 of the other 6 Sentinel-1 years) is removed so that each event appears where it was reported: Feni and Cumilla in August 2024, Sherpur and Netrokona in October 2024, Sylhet division in 2022.</p>
-      <p>In the flood scenario, flooded facilities close, flooded cells slow travel to wading speed, and travel time is recomputed. A person loses access if they were within 60 minutes of a hospital before the flood but not during it.</p>
-      <div class="table-wrapper"><table>
-      <thead><tr><th>Flood</th><th>Flooded beyond normal monsoon, km²</th><th>People in flooded cells</th><th>Hospitals flooded</th><th>Lose hospital ≤ 60 min</th></tr></thead>
-      <tbody>
-      <tr><td>Jul–Aug 2019</td><td>12,485</td><td>13.7 M</td><td>110</td><td>3.0 M</td></tr>
-      <tr><td>Jun–Aug 2020</td><td>26,010</td><td>28.4 M</td><td>197</td><td><strong>8.4 M</strong></td></tr>
-      <tr><td>Jun 2022</td><td>6,297</td><td>7.0 M</td><td>47</td><td>2.0 M</td></tr>
-      <tr><td>Jun 2024</td><td>5,097</td><td>4.7 M</td><td>42</td><td>1.3 M</td></tr>
-      <tr><td>Aug 2024</td><td>3,941</td><td>4.0 M</td><td>77</td><td>0.4 M</td></tr>
-      </tbody>
-      </table></div>
-      <p>In June–August 2020, <strong>1,511 km</strong> of main road and <strong>361 km</strong> of railway were under water; in August 2024, 336 km and 92 km.</p>
-      <div class="figures">
-      <figure class="fig">
-      <a class="zoom" data-caption="Flood frequency, 2000–2025. How often each place flooded in 26 yearly maps (Global Flood Database and Sentinel-1). The two eras use different sensors and are not directly comparable." data-gallery="study-shasthopath" href="images/research/shasthopath/access-flood-inundation.webp"><img alt="How often each place flooded in 26 yearly satellite maps, 2000–2025" height="806" loading="lazy" src="images/research/shasthopath/access-flood-inundation.webp" width="1200"/></a>
-      <figcaption><strong>Flood frequency, 2000–2025.</strong> How often each place flooded in 26 yearly maps (Global Flood Database and Sentinel-1). The two eras use different sensors and are not directly comparable.</figcaption>
-      </figure>
-      <figure class="fig">
-      <a class="zoom" data-caption="August 2024 eastern flash flood. Sentinel-1 flooding beyond normal monsoon water, shown separately from the water present every monsoon." data-gallery="study-shasthopath" href="images/research/shasthopath/access-flood-event.webp"><img alt="August 2024 eastern flash flood from Sentinel-1 radar with normal monsoon water shown separately" height="827" loading="lazy" src="images/research/shasthopath/access-flood-event.webp" width="1200"/></a>
-      <figcaption><strong>August 2024 eastern flash flood.</strong> Sentinel-1 flooding beyond normal monsoon water, shown separately from the water present every monsoon.</figcaption>
-      </figure>
-      <figure class="fig">
-      <a class="zoom" data-caption="Access lost in the 2020 flood. Share of people losing a hospital within 60 minutes, by district. A stress test of network fragility, not a count of people cut off." data-gallery="study-shasthopath" href="images/research/shasthopath/access-flood-impact.webp"><img alt="Share of people losing a hospital within 60 minutes by district in the June–August 2020 flood" height="806" loading="lazy" src="images/research/shasthopath/access-flood-impact.webp" width="1200"/></a>
-      <figcaption><strong>Access lost in the 2020 flood.</strong> Share of people losing a hospital within 60 minutes, by district. A stress test of network fragility, not a count of people cut off.</figcaption>
-      </figure>
-      <figure class="fig">
-      <a class="zoom" data-caption="Public site. The Access study is published bilingually (English–Bangla) alongside facility search, routing and emergency helplines." data-gallery="study-shasthopath" href="images/research/shasthopath/access-dark-mode.webp"><img alt="The ShasthoPath Access study page in dark mode" height="1394" loading="lazy" src="images/research/shasthopath/access-dark-mode.webp" width="1200"/></a>
-      <figcaption><strong>Public site.</strong> The Access study is published bilingually (English–Bangla) alongside facility search, routing and emergency helplines.</figcaption>
-      </figure>
-      </div>
-      <h3>Data and code</h3>
-      <ul>
-      <li><a href="https://bipul-roy-ai.github.io/Health_care_accessibility/">ShasthoPath live site</a> (Access study, facility search, helplines)</li>
-      <li><a href="https://github.com/Bipul-roy-AI/Health_care_accessibility/blob/main/docs/ACCESS_STUDY.md">Access study methods, results and references</a></li>
-      <li><a href="https://github.com/Bipul-roy-AI/Health_care_accessibility/tree/main/scripts">Build scripts</a> (census matching, distance, travel time, flood overlays) and <a href="https://github.com/Bipul-roy-AI/Health_care_accessibility/tree/main/data">derived data</a></li>
-      </ul>
-      <h3>What this does not show</h3>
-      <p>A registry listing is not service availability, staffing or quality, and facilities with missing coordinates make the within-distance shares lower bounds. The friction surface describes 2019 roads (the 2022 Padma Bridge is missing) and ignores ferry waits, so island times are optimistic. People are assumed evenly spread within each union, and 15.9% of population is placed by area estimation. Flood losses are a stress test that ignores boats, embankments and raised roads; Sentinel-1 revisit gaps can miss short flash floods. Results describe areas, not individuals, and LISA p-values are not corrected for multiple testing.</p>
-      <p class="study-links"><a href="https://github.com/Bipul-roy-AI/Health_care_accessibility">Explore the complete study, data and code </a></p>
+
+        <h3>Abstract</h3>
+        <p class="lead">ShasthoPath is a public website and study of how easily people in Bangladesh can reach health care that the government registry lists. It joins <strong>39,442 DGHS facility-registry records</strong> (39,438 of them active) to the <strong>BBS Population and Housing Census 2022</strong> and places people on a 1 km grid. For every grid cell it asks how far, and how many minutes, the nearest hospital, primary-care facility or blood bank is. It then measures how unevenly facilities are spread, where the poorly served areas cluster, and how much access is lost in <strong>satellite-mapped floods from 2000 to 2025</strong>. Hospitals are close to most people (median 7.2 minutes), but blood banks are not (median 49.6 minutes), provision differs far more between upazilas than between districts, and in the June–August 2020 flood scenario 8.4 million people lose a hospital within 60 minutes. The site is published in English and Bangla with facility search, routing and emergency helplines.</p>
+
+        <div class="stats">
+          <div><strong>7.2 min</strong><span>Median motorised travel time to any listed hospital</span></div>
+          <div><strong>49.6 min</strong><span>Median travel time to a blood bank; 58.6% of people are within 60 min</span></div>
+          <div><strong>0.36–0.58</strong><span>Upazila Gini of government hospitals and beds per person (0 = equal, 1 = all in one place)</span></div>
+          <div><strong>8.4 M</strong><span>People losing a hospital within 60 min in the June–August 2020 flood scenario</span></div>
+        </div>
+
+        <h3>1. What the study does, in plain language</h3>
+        <ul>
+          <li><strong>Distance and time.</strong> How many people live within a given distance, or a given number of minutes, of a government hospital, any hospital, an upazila health complex, a primary-care facility or a blood bank?</li>
+          <li><strong>Fairness.</strong> Are facilities shared out evenly between people, or do some areas have far more per person than others?</li>
+          <li><strong>Clusters.</strong> Where do poorly served upazilas sit next to each other, forming whole under-served regions?</li>
+          <li><strong>Floods.</strong> Which places flood most often, and if flooded facilities close and flooded ground slows everyone down, how many people lose timely access to a hospital?</li>
+        </ul>
+        <p>Each question is answered at several levels, from the whole country down to divisions, districts, upazilas and unions. Results describe areas, not individuals.</p>
+
+        <h3>2. How each result is calculated</h3>
+        <ul>
+          <li><strong>Share of people within X km.</strong> <em>What it means:</em> Of everyone in Bangladesh, the share living within X km (straight line) of the nearest facility. <em>How it is calculated:</em> Each union's census population is spread evenly over its 1 km grid cells. Each cell is measured to the nearest usable DGHS facility point, and the people in the cells that pass are added up.</li>
+          <li><strong>Median travel time.</strong> <em>What it means:</em> Half of all people can reach the nearest facility faster than this. <em>How it is calculated:</em> The quickest route from every cell to the nearest facility, over the Malaria Atlas Project 2019 travel-cost map (built from roads, land cover and slope). Hospitals and blood banks use motorised travel; primary care uses walking. Wide rivers and estuary are crossed by boat at 10 km/h with no waiting.</li>
+          <li><strong>Facilities per 100,000 people.</strong> <em>What it means:</em> How many registry listings an area has relative to its population. <em>How it is calculated:</em> Active listings divided by the 2022 adjusted census population, times 100,000. A small clinic and a large hospital each count as one listing.</li>
+          <li><strong>Gini coefficient and Q5/Q1.</strong> <em>What it means:</em> How unevenly facilities are shared. Gini 0 means perfectly equal and 1 means everything in one place. Q5/Q1 compares the best-served and worst-served fifths of people. <em>How it is calculated:</em> Areas are ranked by facilities per person and weighted by population. The Lorenz curve plots the cumulative share of facilities against the cumulative share of people. Q5/Q1 is the average rate for the best-served 20% of people divided by the average for the worst-served 20%.</li>
+          <li><strong>Moran's I and LISA clusters.</strong> <em>What it means:</em> Whether similar values sit next to each other, and where the high–high and low–low pockets are. <em>How it is calculated:</em> Upazilas that share a border count as neighbours. Moran's I above 0 means neighbours resemble each other. Local indicators (LISA) are tested with 999 random permutations at p &lt; 0.05, without correction for multiple tests, so clusters are exploratory.</li>
+          <li><strong>Union residents per community clinic.</strong> <em>What it means:</em> How many people one community clinic serves. Government planning aims for about one per 6,000. <em>How it is calculated:</em> People living outside paurashavas and city corporations, divided by the community clinics listed for the area.</li>
+          <li><strong>Years flooded.</strong> <em>What it means:</em> How often a place was under floodwater between 2000 and 2025. <em>How it is calculated:</em> 26 yearly satellite flood maps (Global Flood Database 2000–2018, Sentinel-1 radar 2019–2025). A 1 km cell counts as flooded when at least half of it is. The share of people is counted by number of flooded years.</li>
+          <li><strong>People who lose a hospital in a flood.</strong> <em>What it means:</em> People within 60 minutes of a hospital normally, but not during the flood. <em>How it is calculated:</em> A facility whose own pixel is flooded is treated as closed, and movement in each cell that is at least half flooded slows to about 1.5 km/h (wading). Travel time is then recomputed. Boats, embankments and raised roads are ignored, so this is a stress test, not a count of people cut off.</li>
+          <li><strong>Location checks.</strong> <em>What it means:</em> Which facility coordinates are trusted on maps and in distances. <em>How it is calculated:</em> A point is used only if it lies within 1 km of its recorded district and is not shared with facilities recorded in other areas. Flagged points are hidden from maps and distances but still counted in listing totals.</li>
+        </ul>
+
+        <h3>3. Data</h3>
+        <p><strong>Population:</strong> BBS Census 2022 community tables (8 divisions, 64 districts, 600 upazilas/thanas, 8,198 unions/wards), scaled to the post-enumeration check (national 169.8 million), placed on 2015 geoBoundaries units through an explicit crosswalk and spread over 1 km UTM cells. About 67% of people are in unions matched to the census by name, 8% in matched unions that also absorb small unmatched units, 10% in paurashavas, and about 16% (mostly city-corporation wards) are placed by area estimation. <strong>Facilities:</strong> DGHS Facility Registry snapshot (39,442 institutions including 4 inactive; 28,464 pass the national-boundary location check, or 28,462 counting active records only, as the live pages do). <strong>Travel:</strong> Malaria Atlas Project 2019 motorised and walking friction surfaces (Weiss et al., 2020) with least-cost routing. <strong>Floods:</strong> Global Flood Database for 2000–2018 (Tellman et al., 2021) and Sentinel-1 VH change detection in Google Earth Engine for 2019–2025, with permanent water (JRC) and slopes above 5° removed. For the eight named floods, water that is present in at least 4 of the other 6 Sentinel-1 years is treated as normal monsoon water and removed, so each flood appears where it was reported. <strong>Tools:</strong> Python, Google Earth Engine, GIS.</p>
+
+        <h3>4. Results</h3>
+
+        <h3>4.1 Which facilities exist, and how many have usable locations</h3>
+        <p>The saved DGHS report of 1 November 2026 lists <strong>20,206 active facilities</strong> in six care tiers. Community clinics make up most of them. Location data are very uneven: nearly all district hospitals have usable coordinates, but only about one in five union-level facilities does. Facilities without usable coordinates cannot enter any distance or travel-time result, so this directly limits what the later sections can say.</p>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Care tier</th><th>Active listings</th><th>Eligible coordinates</th><th>Coordinate availability</th><th>Listings per 100,000 people</th></tr></thead>
+          <tbody>
+            <tr><td>Community clinics</td><td>14,393</td><td>12,224</td><td>84.9%</td><td>8.475</td></tr>
+            <tr><td>Union-level facilities</td><td>5,245</td><td>1,044</td><td>19.9%</td><td>3.088</td></tr>
+            <tr><td>Upazila health complexes</td><td>434</td><td>420</td><td>96.8%</td><td>0.256</td></tr>
+            <tr><td>Urban primary care centres</td><td>15</td><td>4</td><td>26.7%</td><td>0.009</td></tr>
+            <tr><td>District / general hospitals</td><td>60</td><td>59</td><td>98.3%</td><td>0.035</td></tr>
+            <tr><td>Tertiary facilities</td><td>59</td><td>38</td><td>64.4%</td><td>0.035</td></tr>
+          </tbody>
+        </table></div>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 1. Active DGHS listings by division for the six care tiers (live Availability page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/availability-maps.webp"><img alt="Maps of active DGHS listings by division for community clinics, union-level facilities, upazila health complexes, urban primary care, district and general hospitals, and tertiary facilities" height="600" loading="lazy" src="images/research/shasthopath/availability-maps.webp" width="784"/></a>
+            <figcaption><strong>Figure 1. Listings by division.</strong> Active DGHS listings for the six care tiers. The live Availability page has 10 maps across divisions, districts and upazilas, each with downloadable values.</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 2. Active listings and coordinate availability by care tier (live Availability page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/availability-care-tiers.webp"><img alt="Bar charts of active listings and of eligible versus unavailable coordinates for six DGHS care tiers" height="600" loading="lazy" src="images/research/shasthopath/availability-care-tiers.webp" width="784"/></a>
+            <figcaption><strong>Figure 2. Listings and coordinates by tier.</strong> Left: active listings. Right: the share with eligible coordinates (green) and without (amber).</figcaption>
+          </figure>
+        </div>
+
+        <h3>4.2 National indicators and facilities per person</h3>
+        <p>Published 2025 national indicators from the BBS Statistical Yearbook give <strong>652 government hospitals, 2,898 private hospitals and clinics, 5,592 private diagnostic centres</strong> and <strong>71,962 functional beds</strong> under DGHS. Counting hospitals and health complexes in the registry (8,363 active listings), there are <strong>4.92 per 100,000 people</strong> nationally. Khulna has the highest division rate (6.32) and Sylhet the lowest (3.23). Under DGHS, existing doctors fill 77.4% of sanctioned posts (29,150 of 37,662). These counts compare areas on a common population basis; they do not measure travel time, beds, staffing or quality.</p>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 3. Published national health indicators, 2025 (live Statistics page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/statistics-national-indicators.webp"><img alt="National indicator cards: 652 government hospitals, 2,898 private hospitals and clinics, 5,592 private diagnostic centres, 71,962 functional hospital beds" height="609" loading="lazy" src="images/research/shasthopath/statistics-national-indicators.webp" width="784"/></a>
+            <figcaption><strong>Figure 3. National indicators.</strong> Published 2025 counts of hospitals, diagnostic centres and functional beds under DGHS.</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 4. Hospitals and health complexes per 100,000 residents by division, with Dhaka's share of listings against its share of population (live Statistics page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/statistics-division-rates.webp"><img alt="Bar chart of hospitals and health complexes per 100,000 residents for eight divisions, and a chart of Dhaka's share of population against its share of listings" height="600" loading="lazy" src="images/research/shasthopath/statistics-division-rates.webp" width="784"/></a>
+            <figcaption><strong>Figure 4. Listings per 100,000 people by division.</strong> Dhaka holds 26.9% of the population and 31.7% of hospital and health-complex listings, 1.18 times the national rate.</figcaption>
+          </figure>
+        </div>
+
+        <h3>4.3 Distance: people live closer to facilities than land does</h3>
+        <p>By straight-line distance, <strong>40.7%</strong> of people (69.1 million) live within 5 km of a government hospital, <strong>69.0%</strong> (117.2 million) within 5 km of any hospital, and <strong>66.4%</strong> (112.7 million) within 2 km of primary care. Only <strong>37.9%</strong> live within 20 km of a mapped blood bank. People sit nearer to facilities than land does: the median person is 5.9 km from a government hospital, the median square kilometre 7.6 km, because the Sundarbans, rivers and hill forests hold land but few people. Because facilities with missing or flagged coordinates are left out, all within-distance shares are lower bounds.</p>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Facilities (mapped points)</th><th>Median km, people</th><th>Median km, land</th><th>≤ 2 km</th><th>≤ 5 km</th><th>≤ 10 km</th><th>≤ 20 km</th></tr></thead>
+          <tbody>
+            <tr><td>Government hospitals (510)</td><td>5.9</td><td>7.6</td><td>12.0%</td><td>40.7%</td><td>82.5%</td><td>99.2%</td></tr>
+            <tr><td>Any hospital (4,559)</td><td>3.3</td><td>5.1</td><td>32.3%</td><td>69.0%</td><td>95.8%</td><td>99.9%</td></tr>
+            <tr><td>Primary care (11,880)</td><td>1.5</td><td>1.7</td><td>66.4%</td><td>95.4%</td><td>99.7%</td><td>100.0%</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Shares of people within each straight-line distance of the nearest facility.</p>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 5. Share of people (solid) and of land (dashed) within a straight-line distance of the nearest facility (live Access page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/people-vs-land.webp"><img alt="Curves of the share of people and of land within a straight-line distance of the nearest government hospital, any hospital and primary care facility" height="600" loading="lazy" src="images/research/shasthopath/people-vs-land.webp" width="784"/></a>
+            <figcaption><strong>Figure 5. People versus land.</strong> The people curves (solid) sit above the land curves (dashed) because population is concentrated near towns and markets.</figcaption>
+          </figure>
+        </div>
+
+        <h3>4.4 Travel time: hospitals are near most people; blood banks are not</h3>
+        <p>Modelled travel time tells a similar story with a sharp exception. Any hospital is a median <strong>7.2 minutes</strong> away by vehicle and 98.9% of people are within an hour. Blood banks are a median <strong>49.6 minutes</strong> away, and only 58.6% of people are within an hour. Primary care is a median 17.0 minutes away on foot, with 92.9% within an hour. At 1 km resolution one cell takes about 12 minutes to walk across, so walking times under about 15 minutes are coarse.</p>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Facilities</th><th>Travel</th><th>Median min</th><th>≤ 30 min</th><th>≤ 60 min</th><th>≤ 120 min</th></tr></thead>
+          <tbody>
+            <tr><td>Any hospital</td><td>motorised</td><td><strong>7.2</strong></td><td>94.2%</td><td>98.9%</td><td>99.8%</td></tr>
+            <tr><td>Government hospitals</td><td>motorised</td><td>12.5</td><td>89.0%</td><td>98.4%</td><td>99.8%</td></tr>
+            <tr><td>Upazila health complexes</td><td>motorised</td><td>16.1</td><td>87.0%</td><td>98.4%</td><td>99.8%</td></tr>
+            <tr><td>Blood banks</td><td>motorised</td><td><strong>49.6</strong></td><td>33.2%</td><td>58.6%</td><td>90.8%</td></tr>
+            <tr><td>Primary care</td><td>walking</td><td>17.0</td><td>74.5%</td><td>92.9%</td><td>99.3%</td></tr>
+          </tbody>
+        </table></div>
+        <p>The least-served upazilas within 60 minutes of any hospital are in the <strong>Chittagong Hill Tracts</strong> (Barkal, Belai Chhari, Baghai Chhari, Langadu and Jurai Chhari in Rangamati; Thanchi and Ruma in Bandarban) and the <strong>haor basin</strong> (Mithamain, Itna).</p>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 6. Travel time by upazila. Average motorised travel time to the nearest listed hospital; the Chittagong Hill Tracts and haor basin are among the slowest." data-gallery="study-shasthopath" href="images/research/shasthopath/access-travel-map.webp"><img alt="Average motorised travel time to the nearest hospital by upazila" height="750" loading="lazy" src="images/research/shasthopath/access-travel-map.webp" width="1200"/></a>
+            <figcaption><strong>Figure 6. Travel time by upazila.</strong> Average motorised travel time to the nearest listed hospital; the Chittagong Hill Tracts and haor basin are among the slowest.</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 7. Population within each travel time. Cumulative share of people by minutes to the nearest hospital, blood bank and primary care." data-gallery="study-shasthopath" href="images/research/shasthopath/access-travel-time.webp"><img alt="Share of people within each travel time of the nearest hospital, blood bank and primary care" height="931" loading="lazy" src="images/research/shasthopath/access-travel-time.webp" width="1200"/></a>
+            <figcaption><strong>Figure 7. Population within each travel time.</strong> Cumulative share of people by minutes to the nearest hospital, blood bank and primary care.</figcaption>
+          </figure>
+        </div>
+
+        <h3>4.5 Inequality: district averages hide most of it</h3>
+        <p>The population-weighted Gini across upazilas is <strong>0.36</strong> for government hospitals per person, <strong>0.40</strong> for all hospitals, <strong>0.26</strong> for primary care and <strong>0.58</strong> for government beds. District Gini values are lower (0.18–0.30), so district summaries mask local gaps. Among upazilas, the best-served fifth of people has about 8 times the government-hospital rate of the worst-served fifth, and about 22 times the government-bed rate.</p>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Measure per person</th><th>District Gini</th><th>District Q5/Q1</th><th>Upazila Gini</th><th>Upazila Q5/Q1</th></tr></thead>
+          <tbody>
+            <tr><td>Government hospitals</td><td>0.179</td><td>2.4×</td><td>0.357</td><td>8.1×</td></tr>
+            <tr><td>Hospitals (all)</td><td>0.186</td><td>2.6×</td><td>0.400</td><td>8.9×</td></tr>
+            <tr><td>Primary care</td><td>0.206</td><td>3.8×</td><td>0.264</td><td>6.8×</td></tr>
+            <tr><td>Government beds</td><td>0.296</td><td>4.3×</td><td>0.583</td><td>21.6×</td></tr>
+            <tr><td>Community clinics</td><td>0.211</td><td>4.0×</td><td>0.272</td><td>7.7×</td></tr>
+          </tbody>
+        </table></div>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 8. Lorenz curves for facilities per person across upazilas (live Access page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/inequality-lorenz.webp"><img alt="Lorenz curves of government hospitals, all hospitals, primary care and government beds per person across upazilas, with the equality diagonal" height="600" loading="lazy" src="images/research/shasthopath/inequality-lorenz.webp" width="784"/></a>
+            <figcaption><strong>Figure 8. Lorenz curves, upazilas.</strong> The further a curve bows below the grey diagonal, the more unequal the distribution. Government beds (orange, Gini 0.58) are the most unequal.</figcaption>
+          </figure>
+        </div>
+
+        <h3>4.6 Clusters: low access comes in whole regions</h3>
+        <p>Global Moran's I is <strong>0.54</strong> for people within 5 km of a government hospital, <strong>0.58</strong> within 5 km of any hospital and <strong>0.69</strong> for primary care per person, so poorly served upazilas sit next to each other. Low–low clusters for hospital access appear in the Chittagong Hill Tracts, the Sylhet–Netrokona haor belt and the north-west. For people within 5 km of any hospital, 86 upazilas are in low–low clusters and 99 in high–high clusters.</p>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Measure (upazilas)</th><th>Moran's I</th><th>High–high</th><th>Low–low</th><th>High–low</th><th>Low–high</th></tr></thead>
+          <tbody>
+            <tr><td>Within 5 km of a government hospital</td><td>0.538</td><td>63</td><td>55</td><td>18</td><td>2</td></tr>
+            <tr><td>Within 5 km of any hospital</td><td>0.584</td><td>99</td><td>86</td><td>7</td><td>6</td></tr>
+            <tr><td>Hospitals per 100,000 people</td><td>0.130</td><td>19</td><td>44</td><td>17</td><td>10</td></tr>
+            <tr><td>Primary-care facilities per 100,000 people</td><td>0.690</td><td>33</td><td>68</td><td>2</td><td>1</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">All Moran's I values have p ≤ 0.001. Cluster tests use 999 permutations at p &lt; 0.05 with no correction for multiple tests, so clusters are exploratory.</p>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 9. Local Moran (LISA) clusters of the share of people within 5 km of any hospital, by upazila (live Access page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/clusters-lisa.webp"><img alt="Map of Bangladesh upazilas coloured by LISA cluster type for the share of people within 5 km of any hospital" height="600" loading="lazy" src="images/research/shasthopath/clusters-lisa.webp" width="784"/></a>
+            <figcaption><strong>Figure 9. Hospital-access clusters.</strong> Green: high–high clusters. Brown: low–low clusters, mainly the Chittagong Hill Tracts, the Sylhet–Netrokona haor belt and the north-west.</figcaption>
+          </figure>
+        </div>
+        <p><strong>Social conditions.</strong> Across 544 upazilas, the share of people within 5 km of any hospital rises with literacy (Spearman ρ = 0.66), female literacy (0.69), internet use (0.69) and women's mobile-phone ownership (0.65), and has a weak negative correlation with the indigenous population share (−0.12). These are correlations between areas; they are not proof of cause and say nothing about individuals, and p-values are optimistic because neighbouring areas resemble each other.</p>
+
+        <h3>4.7 Primary care: more people per clinic than the planning norm</h3>
+        <p>Nationally there are about <strong>9,004 union residents per listed community clinic</strong> (14,393 clinics), against a planning norm of about one per 6,000. 207 of 483 upazilas with unions exceed 9,000 per clinic. Sylhet (10,586) and Dhaka (10,144) are furthest from the norm and Barishal (6,842) is closest. 92 upazilas list fewer union-level centres than they have unions, but most of these centres are run by the Directorate General of Family Planning, so the DGHS registry may simply not list them.</p>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 10. Union residents per community clinic by division, and by upazila against the share of people within 2 km of primary care (live Access page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/primary-care.webp"><img alt="Bar chart of union residents per community clinic by division and a scatter plot of upazilas showing people per clinic against the share within 2 km of primary care" height="600" loading="lazy" src="images/research/shasthopath/primary-care.webp" width="784"/></a>
+            <figcaption><strong>Figure 10. Primary-care structure.</strong> Left: union residents per community clinic by division. Right: each dot is an upazila; the dashed line is the planning norm of about 6,000.</figcaption>
+          </figure>
+        </div>
+
+        <h3>4.8 Floods: a third of people live where it has flooded</h3>
+        <p>Across 26 yearly satellite flood maps (2000–2025), <strong>34.7%</strong> of people live in a 1 km cell flooded at least once, <strong>12.8%</strong> in five or more years and <strong>6.7%</strong> in ten or more. The haor basin, the Jamuna corridor and Chalan Beel flood most often. For eight named floods, normal monsoon water is removed so each event appears where it was reported. The largest was the June–August 2020 flood: <strong>26,010 km²</strong> flooded beyond normal monsoon water, 28.4 million people in flooded cells, 197 hospitals flooded, and <strong>8.4 million people losing a hospital within 60 minutes</strong>. These are stress-test results (see section 5), not counts of people cut off; later floods affected fewer people.</p>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Flood</th><th>Flooded beyond normal monsoon, km²</th><th>People in flooded cells</th><th>Hospitals flooded</th><th>Primary care flooded</th><th>Lose hospital ≤ 60 min</th><th>Lose primary care ≤ 60 min walk</th></tr></thead>
+          <tbody>
+            <tr><td>Jul–Aug 2019 · northern monsoon flood, 28 districts</td><td>12,485</td><td>13.7 M</td><td>110</td><td>698</td><td>3.0 M</td><td>4.1 M</td></tr>
+            <tr><td>Jun–Aug 2020 · monsoon flood, north, north-east and south-east</td><td>26,010</td><td>28.4 M</td><td>197</td><td>1,099</td><td><strong>8.4 M</strong></td><td>9.5 M</td></tr>
+            <tr><td>May 2022 · Sylhet first flash flood</td><td>1,185</td><td>1.1 M</td><td>23</td><td>92</td><td>0.2 M</td><td>0.5 M</td></tr>
+            <tr><td>Jun 2022 · Sylhet division, 9 districts</td><td>6,297</td><td>7.0 M</td><td>47</td><td>318</td><td>2.0 M</td><td>2.2 M</td></tr>
+            <tr><td>Jun 2024 · Sylhet and haor flood</td><td>5,097</td><td>4.7 M</td><td>42</td><td>277</td><td>1.3 M</td><td>1.7 M</td></tr>
+            <tr><td>Aug 2024 · eastern flash flood, 11 districts</td><td>3,941</td><td>4.0 M</td><td>77</td><td>366</td><td>0.4 M</td><td>0.9 M</td></tr>
+            <tr><td>Oct 2024 · Sherpur, Mymensingh, Netrokona</td><td>1,162</td><td>1.1 M</td><td>17</td><td>112</td><td>0.1 M</td><td>0.4 M</td></tr>
+            <tr><td>May–Jun 2025 · Sylhet, Netrokona, Noakhali, Bhola, CHT</td><td>1,095</td><td>1.1 M</td><td>19</td><td>99</td><td>0.1 M</td><td>0.3 M</td></tr>
+          </tbody>
+        </table></div>
+        <p>In June–August 2020, <strong>1,511 km</strong> of main road and <strong>361 km</strong> of railway were under water; in August 2024, 336 km and 92 km. The 2000–2018 maps (MODIS, 250 m) and the 2019–2025 maps (Sentinel-1 radar) come from different sensors and are not directly comparable.</p>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 11. Flood frequency, 2000–2025. How often each place flooded in 26 yearly maps (Global Flood Database and Sentinel-1). The two eras use different sensors and are not directly comparable." data-gallery="study-shasthopath" href="images/research/shasthopath/access-flood-inundation.webp"><img alt="How often each place flooded in 26 yearly satellite maps, 2000–2025" height="806" loading="lazy" src="images/research/shasthopath/access-flood-inundation.webp" width="1200"/></a>
+            <figcaption><strong>Figure 11. Flood frequency, 2000–2025.</strong> How often each place flooded in 26 yearly maps (Global Flood Database and Sentinel-1).</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 12. August 2024 eastern flash flood. Sentinel-1 flooding beyond normal monsoon water, shown separately from the water present every monsoon." data-gallery="study-shasthopath" href="images/research/shasthopath/access-flood-event.webp"><img alt="August 2024 eastern flash flood from Sentinel-1 radar with normal monsoon water shown separately" height="827" loading="lazy" src="images/research/shasthopath/access-flood-event.webp" width="1200"/></a>
+            <figcaption><strong>Figure 12. One named flood.</strong> Flooding beyond normal monsoon water (navy) is shown separately from water that returns most monsoons (teal).</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 13. Access lost in the 2020 flood. Share of people losing a hospital within 60 minutes, by district. A stress test of network fragility, not a count of people cut off." data-gallery="study-shasthopath" href="images/research/shasthopath/access-flood-impact.webp"><img alt="Share of people losing a hospital within 60 minutes by district in the June–August 2020 flood" height="806" loading="lazy" src="images/research/shasthopath/access-flood-impact.webp" width="1200"/></a>
+            <figcaption><strong>Figure 13. Access lost in the 2020 flood.</strong> Share of people losing a hospital within 60 minutes, by district.</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 14. Flooded land and access losses for every year, 2000–2025, and the eight named floods." data-gallery="study-shasthopath" href="images/research/shasthopath/access-flood-timeline.webp"><img alt="Flooded land by year, 2000 to 2025, and a table of the named floods" height="920" loading="lazy" src="images/research/shasthopath/access-flood-timeline.webp" width="1200"/></a>
+            <figcaption><strong>Figure 14. Floods year by year.</strong> Flooded land and the number of people losing hospital access for every year, and the eight named floods of 2019–2025.</figcaption>
+          </figure>
+        </div>
+
+        <h3>4.9 Data quality: about 18% of published coordinates are flagged</h3>
+        <p>Of <strong>28,462</strong> published DGHS coordinates, <strong>5,106 (17.9%)</strong> are flagged and left out of every map and distance: 2,508 lie more than 1 km outside the district recorded for the facility, and 3,082 share one coordinate with facilities recorded in other districts or upazilas (some have both problems). A further 10,059 active records have no coordinates, 915 lie outside Bangladesh and 2 are invalid. Flagged facilities still count in listing totals and per-person rates. The highest flagged shares are in Sirajganj (51.9%), Panchagarh (39.4%) and Noakhali (38.0%), among districts with at least 20 published locations. Because flagged and missing points remove facilities from the calculation, within-distance shares are lower bounds and travel times are likely upper bounds in the areas most affected.</p>
+        <div class="figures">
+          <figure class="fig">
+            <a class="zoom" data-caption="Figure 15. Share of published locations flagged by district, and the location status of all active records (live Access page, December 2026)." data-gallery="study-shasthopath" href="images/research/shasthopath/location-quality.webp"><img alt="Bar charts of the share of flagged facility locations by district and of active records by location status" height="600" loading="lazy" src="images/research/shasthopath/location-quality.webp" width="784"/></a>
+            <figcaption><strong>Figure 15. Location data quality.</strong> Left: districts with the highest share of flagged locations. Right: active records by location status (usable 23,356; flagged 5,106; no coordinates 10,059; outside Bangladesh 915; invalid 2).</figcaption>
+          </figure>
+        </div>
+
+        <h3>5. What this does not show</h3>
+        <p>A registry listing is not service availability, staffing or quality, and facilities with missing coordinates make the within-distance shares lower bounds. The travel-cost map describes 2019 roads (the 2022 Padma Bridge is missing) and ignores ferry waits, so island times are optimistic. People are assumed evenly spread within each union, and about 16% of population is placed by area estimation. Flood losses are a stress test that ignores boats, embankments and raised roads; Sentinel-1 revisit gaps can miss short flash floods. Results describe areas, not individuals, correlations are not causes, and LISA p-values are not corrected for multiple testing. Figures 1–5, 8–10 and 15 are screenshots of the live site at 800 px width; the other figures are larger exports.</p>
+
+        <h3>6. Data, code and references</h3>
+        <ul>
+          <li><a href="https://bipul-roy-ai.github.io/Health_care_accessibility/">ShasthoPath live site</a> (Access study, Availability, Statistics, facility search, helplines)</li>
+          <li><a href="https://github.com/Bipul-roy-AI/Health_care_accessibility/blob/main/docs/ACCESS_STUDY.md">Access study methods, results and references</a></li>
+          <li><a href="https://github.com/Bipul-roy-AI/Health_care_accessibility/tree/main/scripts">Build scripts</a> (census matching, distance, travel time, flood overlays) and <a href="https://github.com/Bipul-roy-AI/Health_care_accessibility/tree/main/data">derived data</a></li>
+        </ul>
+        <ol class="note">
+          <li>Bangladesh Bureau of Statistics (2023–2025). Population and Housing Census 2022, Community Series, and post-enumeration-check adjusted population (Statistical Yearbook 2025, table 2.03).</li>
+          <li>Directorate General of Health Services. Facility registry (snapshot used across this site).</li>
+          <li>geoBoundaries gbOpen BGD ADM2–ADM4 (BBS/OCHA; CC BY 3.0 IGO).</li>
+          <li>Weiss, D. J., Nelson, A., Vargas-Ruiz, C. A., et al. (2020). Global maps of travel time to healthcare facilities. <em>Nature Medicine</em>, 26(12), 1835–1838. <a href="https://doi.org/10.1038/s41591-020-1059-1">doi:10.1038/s41591-020-1059-1</a></li>
+          <li>Tellman, B., Sullivan, J. A., Kuhn, C., et al. (2021). Satellite imaging reveals increased proportion of population exposed to floods. <em>Nature</em>, 596(7870), 80–86. <a href="https://doi.org/10.1038/s41586-021-03695-w">doi:10.1038/s41586-021-03695-w</a></li>
+          <li>Torres, R., Snoeij, P., Geudtner, D., et al. (2012). GMES Sentinel-1 mission. <em>Remote Sensing of Environment</em>, 120, 9–24. <a href="https://doi.org/10.1016/j.rse.2011.05.028">doi:10.1016/j.rse.2011.05.028</a></li>
+          <li>Pekel, J.-F., Cottam, A., Gorelick, N., &amp; Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. <em>Nature</em>, 540(7633), 418–422. <a href="https://doi.org/10.1038/nature20584">doi:10.1038/nature20584</a></li>
+          <li>World Health Organization (2021). Bangladesh: community health workers at the heart of a stronger health system (one community clinic per 6,000 people).</li>
+        </ol>
+        <p class="study-links"><a href="https://github.com/Bipul-roy-AI/Health_care_accessibility">Explore the complete study, data and code </a></p>
         <p class="crumb crumb--end"><a href="#research">Back to all research</a></p>
       </article>
 
