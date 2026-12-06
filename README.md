@@ -60,9 +60,13 @@ Open <http://localhost:8000>.
 The included workflow (`.github/workflows/deploy.yml`) publishes the repository root on every push to
 `main`. In the repository settings, Pages → Source must be **GitHub Actions**.
 
+## Mott Haven 3D planting planner
+
+The portfolio hosts the Mott Haven planner built with MapLibre GL JS 5.12.0. Its reference page identifies the renderer, geospatial software, scientific models, map data providers and original licenses. [Interactive planner](https://bipul-roy-ai.github.io/urban-forestry/) · [Software, data and research references](https://bipul-roy-ai.github.io/urban-forestry/credits.html) · [Research repository](https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI)
+
 ## Credits
 
 - Design: [Dimension](https://html5up.net/dimension) by HTML5 UP, licensed under
   [CC BY 3.0](https://html5up.net/license). The footer credit is required by that licence.
-- Font: Source Sans Pro by Adobe, SIL Open Font License 1.1.
+- Source Sans Pro by Adobe. [Original font release](https://github.com/adobe-fonts/source-sans/tree/ce77773581f4d454f0fa985c073bb25c721bfcf5) · [SIL Open Font License 1.1](assets/fonts/LICENSE-source-sans-pro.txt).
 - Icons: Font Awesome Free 5 (CC BY 4.0).
