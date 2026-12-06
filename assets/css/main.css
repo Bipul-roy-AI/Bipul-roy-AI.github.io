@@ -578,6 +578,10 @@ table td { padding: 0.6rem 0.75rem; vertical-align: top; }
 table tbody tr { border: solid 1px var(--border); border-left: 0; border-right: 0; }
 table tbody tr:nth-child(2n + 1) { background-color: var(--border-bg); }
 table td:not(:first-child), table th:not(:first-child) { white-space: nowrap; }
+#study-shasthopath table th, #study-shasthopath table td { padding-left: 0.5rem; padding-right: 0.5rem; }
+#study-shasthopath table th { letter-spacing: 0.04rem; font-size: 0.68rem; line-height: 1.3; }
+#study-shasthopath table th:not(:first-child) { white-space: normal; }
+#study-shasthopath table td { font-size: 0.85rem; }
 
 /* Projects */
 ul.alt { list-style: none; padding-left: 0; }
