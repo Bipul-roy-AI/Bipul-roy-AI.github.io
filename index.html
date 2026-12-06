@@ -524,26 +524,27 @@
       <article id="study-hakaluki" class="study" aria-labelledby="study-hakaluki-title">
         <p class="crumb"><a href="#research">All research</a></p>
         <h2 class="major" id="study-hakaluki-title">Hakaluki Haor</h2>
-        <p class="subtitle">Wetland dynamics &amp; methane observability</p>
-      <p class="lead">Hakaluki Haor is a large wetland in northeastern Bangladesh that changes sharply between the dry season and the monsoon. This project uses satellite radar, optical imagery, rainfall, temperature and atmospheric methane data from <strong>2019 to 2025</strong> to ask what those changes show, and what the sensors cannot show. A separate <strong>October 2026 ESA Biomass P-band</strong> test is included as an experiment. The graphics below are generated research outputs, not illustrations or independently validated flood maps.</p>
+        <p class="subtitle">Wetland change, radar screening &amp; methane data availability</p>
+      <p class="lead">Hakaluki Haor is a large wetland in northeastern Bangladesh that changes sharply between the dry season and the monsoon. This project uses satellite radar, optical imagery, rainfall, temperature and atmospheric methane data from <strong>2019 to 2025</strong> to ask what those changes show, and what the sensors cannot show. A separate <strong>October 2026 ESA Biomass P-band</strong> test is included as an experiment. The analysis uses a <strong>candidate domain of about 172 km²</strong>, not an official wetland boundary. The graphics below are generated research outputs, not illustrations or independently validated flood maps.</p>
       <p><strong>Data:</strong> Sentinel-1 C-band SAR, Sentinel-2 optical imagery, CHIRPS rainfall, ERA5-Land temperature, Sentinel-5P TROPOMI methane (XCH₄), ESA Biomass P-band SAR. <strong>Tools:</strong> Google Earth Engine, Python, GIS.</p>
       <div class="stats">
       <div><strong>84</strong><span>Monthly periods (2019–2025)</span></div>
-      <div><strong>94</strong><span>SAR acquisitions examined (2022–2025, May–September)</span></div>
+      <div><strong>94</strong><span>SAR acquisitions and 86 within-orbit intervals (2022–2025, May–September)</span></div>
       <div><strong>6</strong><span>Paired spatial radar comparisons</span></div>
       <div><strong>69 / 84</strong><span>Months with a study-area XCH₄ value</span></div>
       </div>
       <h3>Main results</h3>
       <p>"Low-VV area" means radar pixels below a backscatter threshold, which is not a measured flood area. XCH₄ is a column concentration in the atmosphere, not a surface emission rate.</p>
       <ul>
-      <li><strong>Strong seasonal signal.</strong> Every one of the 84 months had radar coverage (214 acquisitions). A −17 dB screen finds much more low-backscatter area in many wet-season months.</li>
-      <li><strong>Rainfall helps, but does not explain it.</strong> Rainfall from the previous three months had a month-adjusted Spearman correlation of +0.524 with the radar signal (81 months). In leave-one-year-out tests, a rainfall and temperature model did not consistently beat a simple month-median baseline (MAE 13.65 vs 13.26 km²).</li>
-      <li><strong>Single images hide the timing.</strong> Low-VV area rose by about 121 km² between 11 and 23 May 2022 and again between 11 and 23 June 2023. June 2022 was not an unusually high June compared with 2024.</li>
-      <li><strong>Thresholds can flip the story.</strong> For 5–17 June 2024, the change in low-VV area runs from about −104 km² at −19 dB to roughly zero at −15 dB. One cutoff alone should not be read as water retreating or returning.</li>
-      <li><strong>Methane data are thin in the monsoon.</strong> TROPOMI had values in 42 of 42 months from November to April, but in only 3 of 7 Junes, 2 of 7 Julys and 1 of 7 Augusts. The weak correlations in the months that do have data cannot show how wet-season emissions behave.</li>
-      <li><strong>Independent optical checks are limited.</strong> Cloud cover and tile coverage left some key monsoon dates with no usable Sentinel-2 reference points, so no water-classification accuracy is reported.</li>
-      <li><strong>P-band test.</strong> A fully polarimetric ESA Biomass scene (2 October 2026) was processed and compared with Sentinel-1 and Sentinel-2. The images differ in date and geometry, so the comparison is descriptive only.</li>
+      <li><strong>Strong seasonal signal, but not a water map.</strong> Every one of the 84 months had radar coverage (214 acquisitions). A −17 dB screen finds much more low-backscatter area in many wet-season months. Low VV can also represent wet ground or other surface conditions, so the screening area is not validated inundation.</li>
+      <li><strong>Earlier rainfall is associated with the radar signal.</strong> The previous three months of rainfall had a month-adjusted Spearman correlation of +0.524 (81 months). This lag was selected after comparing 18 relationships, so it is exploratory rather than a pre-planned causal result. In leave-one-year-out tests, the rainfall and temperature model did not consistently beat the month-median baseline (MAE 13.65 vs 13.26 km²).</li>
+      <li><strong>Single images reveal transitions hidden by monthly summaries.</strong> Low-VV screening increased by about 121 km² between 11 and 23 May 2022 and between 11 and 23 June 2023. These are radar-screening changes, not confirmed water transitions.</li>
+      <li><strong>Thresholds can change the apparent direction.</strong> For 5–17 June 2024, low-VV area changed by −103.92 km² at −19 dB, −18.58 km² at −17 dB and +0.53 km² at −15 dB. A single cutoff cannot establish water retreat or return.</li>
+      <li><strong>Methane data are thin in the monsoon.</strong> TROPOMI had values in 42 of 42 months from November to April, but in only 3 of 7 Junes, 2 of 7 Julys and 1 of 7 Augusts. June 2022 had no valid monthly value. XCH₄ is atmospheric-column concentration, not a wetland emission rate.</li>
+      <li><strong>Independent optical checks are limited.</strong> The workflow checked 550 fixed diagnostic points; usable Sentinel-2 coverage was roughly 16–47% on several candidate dates, and some key monsoon dates had no eligible points. No independently interpreted water labels or classification-accuracy score is available.</li>
+      <li><strong>P-band pilot.</strong> A fully polarimetric ESA Biomass scene (2 October 2026) was processed and compared descriptively with Sentinel-1 and Sentinel-2. The dates and sensor properties are not matched; the pilot does not demonstrate better flood-detection accuracy.</li>
       </ul>
+      <p><strong>June comparison:</strong> At the −17 dB threshold, June 2022 had 162.78 km² of low-VV screening area, while June 2024 had 164.88 km². June 2022 was therefore not uniquely the highest June. Its reported departure of about +42.68 km² is relative to the median of other Junes and is not independently confirmed floodwater.</p>
       <h3>Maps and figures</h3>
       <div class="figures">
       <figure class="fig">
