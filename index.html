@@ -834,6 +834,14 @@
             <p class="links"><a href="https://github.com/Bipul-roy-AI/Pipe-Culvert-Mesh-Tool">Code</a> <a href="https://github.com/Bipul-roy-AI/Pipe-Culvert-Mesh-Tool#readme">Docs</a></p>
           </li>
           <li>
+            <h4>DHI MIKE Mesh Cleaning</h4>
+            <p>ArcMap 10.8 Python toolbox that cleans a MIKE 21 FM mesh at culvert ends and updates the culvert extent lines in the .m21fm file. It sets the mesh element at each pipe end to the culvert invert, picks the nearest node line across the pipe, and grades the channel bed in the quadrilateral mesh so water runs downstream. Grading follows the width of the culvert and the bends of the channel and leaves the banks and triangular pond mesh alone. A dated backup of the mesh and .m21fm is made first, and a CSV report flags the cases that need a manual check. First version: checked against one manually cleaned model, so review the report.</p>
+            <div class="shots">
+              <a href="images/projects/m21fm-mesh-cleaning/toolbox-dialog.webp" class="zoom" data-gallery="dhi-mike-mesh-cleaning" data-caption="ArcMap toolbox for cleaning the mesh at MIKE 21 FM culvert ends: choose the .m21fm file, the pipe layer and the mesh file"><img src="images/projects/m21fm-mesh-cleaning/toolbox-dialog.webp" alt="ArcMap toolbox for cleaning the mesh at MIKE 21 FM culvert ends: choose the .m21fm file, the pipe layer and the mesh file" loading="lazy" width="632" height="575"></a>
+            </div>
+            <p class="links"><a href="https://github.com/Bipul-roy-AI/DHI-MIKE-mesh-cleaning">Code</a> <a href="https://github.com/Bipul-roy-AI/DHI-MIKE-mesh-cleaning#readme">Docs</a></p>
+          </li>
+          <li>
             <h4>MIKE Urban Node Attribute Updater</h4>
             <p>ArcMap 10.8 Python toolbox that populates MIKE Urban drainage node IDs, invert levels, diameters and ground elevations from pipe connectivity, optional CAD survey points and mesh bathymetry, with timestamped backups.</p>
             <div class="shots">
